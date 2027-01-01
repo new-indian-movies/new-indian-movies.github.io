@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- What this page may load and contact. Anything else is blocked by the browser. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none';
+ script-src 'self' https://www.gstatic.com/firebasejs/ https://apis.google.com https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/;
+ style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com;
+ img-src 'self' https://image.tmdb.org https://www.themoviedb.org;
+ connect-src 'self' https://overpass-api.de https://nominatim.openstreetmap.org https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com https://content-firebaseappcheck.googleapis.com https://www.google.com/recaptcha/;
+ frame-src https://new-indian-movies-835ed.firebaseapp.com https://www.google.com/recaptcha/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="WeoKcv-UzoQKClXLKd4KvsIZVN79R_N8MtrWbboVmpc">
+<title>RK Cinema: New Indian Movies to Stream</title>
+<meta name="description" content="An independent, fan-made list, updated daily, with cast, director, music director and IMDb rating.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="icon.png" type="image/png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?rk">
+<meta name="apple-mobile-web-app-title" content="RK Cinema">
+<meta name="theme-color" content="#0c1a1c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600&family=Mukta+Malar:wght@400;600&family=Rozha+One&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c1a1c;--card:#14272a;--raise:#1e383c;--ink:#f6f0e3;--soft:#a9bcb9;--line:#29464a;--gold:#f4ad3d;
+--display:"Rozha One","Mukta Malar",Georgia,serif;--text:"Mukta","Mukta Malar",system-ui,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--text)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+header{padding:26px 0 22px}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 32px}
+h1{font-size:clamp(1.5rem,3vw,2.1rem);line-height:1.15}
+.toprow{flex:1 0 100%;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px}
+#account{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font-size:.92rem;color:var(--soft)}#account[hidden]{display:none}
+dialog{width:min(420px,calc(100vw - 32px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:20px}dialog::backdrop{background:#000a}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}legend{font-family:var(--display);font-size:1.3rem;padding:0}fieldset p{grid-column:1/-1;margin:4px 0 8px;color:var(--soft)}
+fieldset label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}fieldset input{flex:none;width:20px;height:20px;min-height:0;margin:0;accent-color:var(--gold)}
+dialog div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:16px}button[aria-disabled=true]{opacity:.5;cursor:default}
+.brand{flex:1 0 100%;display:flex;align-items:center;gap:12px;margin:0 0 4px;font:400 clamp(1.7rem,4vw,2.4rem)/1 var(--display);color:var(--gold)}.brand img{width:56px;height:56px;border-radius:50%}
+#copyright{margin:0;color:var(--gold);font-size:.92rem}
+#independent{margin:0;font-size:.92rem}
+#updated{margin:0;color:var(--soft);font-size:.92rem}
+
+/* artwork */
+.scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.scene.soft{filter:blur(22px) saturate(1.2);transform:scale(1.15)}
+.poster{aspect-ratio:2/3;object-fit:cover;border-radius:8px;background:var(--raise);box-shadow:0 10px 28px #0009;display:block}
+div.poster{display:grid;place-items:center;text-align:center;padding:8px;color:var(--soft);font-size:.85rem}
+
+/* featured movie */
+#lead:not(:empty){margin-bottom:28px}
+.lead{position:relative;isolation:isolate;overflow:hidden;background:var(--card)}
+.lead .scene{z-index:-2}
+.lead::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,var(--bg) 2%,#0c1a1ce0 45%,#0c1a1c40 100%),linear-gradient(90deg,#0c1a1ccc,#0c1a1c00 75%)}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:48px;align-items:end;padding-top:clamp(120px,17vw,230px);padding-bottom:34px}
+.lead .poster{width:250px}
+.lead h2{font-size:clamp(2.3rem,6vw,4.4rem);line-height:1.02}
+.lead .story{max-width:62ch;margin:14px 0 0}
+.lead .crew{margin-top:20px}
+
+/* controls */
+.bar{padding:0 0 16px}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px}
+input,select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-height:46px}
+input{flex:1 1 100%;min-width:0}.bar select{flex:1 1 calc(25% - 10px);min-width:0}input::placeholder{color:var(--soft);opacity:1}
+#count{flex:1 0 100%;margin:2px 0 0;color:var(--soft)}
+
+/* list */
+#list{list-style:none;margin:0;padding:0;display:grid;gap:26px;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr))}
+.movie{background:var(--card);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.art{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--raise)}
+.art::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(0deg,var(--card),#14272a00)}
+.art .rating{position:absolute;z-index:1;top:12px;right:12px}
+.head{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:0 18px;margin-top:-74px;position:relative;align-items:end}
+.head .poster{width:104px}
+.movie h2{font-size:1.55rem;line-height:1.12}
+.info{padding:12px 18px 18px;display:flex;flex-direction:column;gap:14px;flex:1}
+.orig{margin:4px 0 0;color:var(--gold);font-size:1rem;line-height:1.35}
+.meta{margin:0;color:var(--soft);font-size:.95rem}
+.lead .meta{margin-top:10px;color:var(--ink)}
+.rating{display:inline-flex;align-items:baseline;gap:7px;background:#0c1a1ce8;border-radius:8px;padding:5px 11px;text-decoration:none;font-size:.85rem;color:var(--soft)}
+.rating b{font-size:1.3rem;line-height:1.2;color:var(--gold);font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lead .links{margin-top:16px}
+.service{display:inline-flex;align-items:center;min-height:38px;border-radius:8px;padding:5px 15px;font-weight:600;text-decoration:none;color:#fff;background:#b9090b}
+.service.prime{background:#0b63c4}.service.hulu{background:#1ce783;color:#04210f}
+.service:hover{filter:brightness(1.18)}
+.dub{display:inline-block;background:var(--gold);color:#221600;border-radius:8px;padding:4px 11px;font-size:.88rem;font-weight:600;line-height:1.35}
+.art .dub{position:absolute;z-index:1;top:12px;left:12px;max-width:52%}.lead .dub{margin-top:12px}
+.showing{margin:0;font-size:.95rem;color:var(--soft)}.showing b{display:inline-block;background:var(--gold);color:#221600;border-radius:8px;padding:2px 10px;font-weight:600}
+.theatres button{border-color:var(--gold);color:var(--gold)}.near{margin-top:10px;padding:12px 14px;background:var(--raise);border-radius:10px}.near a{color:var(--gold)}.near p{margin:8px 0}.near ol{list-style:none;margin:0;padding:0}.near li{padding:4px 0}.near small{color:var(--soft)}.near form{display:flex;gap:8px;margin:8px 0}.near form[hidden]{display:none}.near input{font:inherit;width:7.5em;min-height:38px;padding:5px 11px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}select:disabled{opacity:.45}
+.spotify{display:inline-flex;align-items:center;min-height:38px;border:1px solid #1ed760;color:#1ed760;border-radius:8px;padding:5px 13px;text-decoration:none}
+.spotify:hover{background:#1ed76022}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--soft);border-radius:8px;padding:5px 13px;min-height:38px;cursor:pointer}
+button:hover{border-color:var(--gold)}
+#views{flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px}#views button{min-height:44px}.marks{display:flex;flex-wrap:wrap;gap:8px}.lead .marks{margin-top:10px}.marks button{display:inline-flex;align-items:center;gap:7px}.marks svg{flex:none;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}.marks [aria-pressed=true] svg{fill:currentColor}.marks .disliked svg{transform:rotate(180deg)}.ideas{border-color:var(--gold);color:var(--gold)}.ideas[hidden]{display:none}
+button[aria-pressed=true]{background:var(--raise);border-color:var(--gold);color:var(--gold)}
+.movie.watched .scene,.movie.watched .poster{opacity:.45}
+#clear{min-height:46px}
+#more{display:block;margin:26px auto 0;min-height:46px}#more[hidden]{display:none}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.lead .crew{grid-template-columns:repeat(auto-fit,minmax(170px,240px))}
+.credit{display:flex;gap:11px;align-items:center;min-width:0;line-height:1.3}
+.credit small{display:block;color:var(--soft);font-size:.85rem}
+.credit span{overflow-wrap:anywhere}
+.face{flex:none;object-fit:cover;object-position:50% 20%;background:var(--raise);display:grid;place-items:center;color:var(--gold);font-family:var(--display)}
+.credit .face{width:48px;height:58px;border-radius:24px 24px 5px 5px}
+.cast{list-style:none;margin:0 -18px;padding:2px 18px 10px;display:flex;gap:12px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.cast li{flex:0 0 78px;text-align:center;font-size:.86rem;line-height:1.25;overflow-wrap:anywhere}
+.cast .face{width:78px;height:98px;border-radius:39px 39px 6px 6px;margin-bottom:6px;font-size:1.5rem}
+.cast small{display:block;color:var(--soft);font-size:.8rem;margin-top:2px}
+.lead .cast{margin:22px 0 0;padding:2px 0 10px;gap:16px}
+.none{margin:0;color:var(--soft)}
+details{margin-top:auto}summary{cursor:pointer;color:var(--gold);padding:6px 0}details p{margin:2px 0 0}
+footer{margin-top:52px;padding:26px 0 40px;border-top:1px solid var(--line);color:var(--soft);font-size:.9rem}
+footer img{height:13px;display:block;margin-bottom:12px}footer p{margin:0 0 6px;max-width:78ch}#contact{margin:16px 0}#contact,#whatsnew{font-size:1rem}#whatsnew a{color:var(--gold)}#contact strong{color:var(--gold);margin-right:8px}.ways{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}.ways a,.ways button{font:inherit;line-height:1.4;color:var(--gold);background:none;border:1px solid var(--gold);border-radius:8px;padding:7px 14px;text-decoration:none;cursor:pointer}
+@media(max-width:760px){
+  .lead .wrap{grid-template-columns:minmax(0,1fr);padding-top:210px}.lead .poster{display:none}
+  .lead .scene{height:380px}.lead::after{background:linear-gradient(0deg,var(--bg) calc(100% - 380px),#0c1a1c30 100%)}
+  .lead .cast{margin-right:-16px}
+  .bar select{flex:1 1 140px}
+}
+@media(prefers-reduced-motion:no-preference){.movie .scene{transition:transform .5s}.movie:hover .scene:not(.soft){transform:scale(1.04)}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="toprow"><p id="copyright">© 2026 Raju Krishnan</p><div id="account" hidden></div></div>
+  <p class="brand"><img src="icon.png" alt="" width="56" height="56">RK Cinema</p>
+  <h1>New Indian Movies to Stream</h1>
+  <p id="independent">Independent fan-made list. Not affiliated with Netflix, Amazon or Hulu.</p>
+  <p id="updated">Loading the list…</p>
+</div></header>
+<main>
+  <div class="bar"><div class="wrap">
+    <div id="views" role="group" aria-label="What to show"><button type="button" value="browse" aria-pressed="true">Browse</button><button type="button" value="list" aria-pressed="false">Watch list</button><button type="button" value="picks" aria-pressed="false">Suggestions</button></div>
+    <input id="q" type="search" placeholder="Search title, actor, director, music" aria-label="Search title, actor, director or music director">
+    <select id="lang" aria-label="Language" autocomplete="off"><option value="">All Languages</option><option selected>Hindi</option><option>Tamil</option><option>Telugu</option><option>Malayalam</option><option>Kannada</option><option>Gujarati</option><option>Marathi</option><option>Bengali</option></select>
+    <select id="dub" aria-label="Dubbed movies" autocomplete="off"><option value="">Include dubbed</option><option value="no">Hide dubbed</option><option value="yes">Dubbed only</option></select>
+    <select id="svc" aria-label="Platform"><option value="">All Platforms</option><option>Netflix</option><option value="Prime Video">Amazon Prime</option><option>Hulu</option><option value="theatre">In US theatres</option></select>
+    <select id="kind" aria-label="Film or documentary"><option value="">All formats</option><option value="film">Films only</option><option value="doc">Documentaries only</option></select>
+    <select id="genre" aria-label="Genre"><option value="">All Genres</option></select>
+    <select id="seen" aria-label="Watched or not"><option value="">Watched or not</option><option value="no">Not watched</option><option value="yes">Watched</option></select>
+    <select id="range" aria-label="Time period" autocomplete="off"><optgroup label="Released or added in"><option value="30" selected>Last 30 days</option><option value="60">Last 60 days</option><option value="180">Last 6 months</option></optgroup><option value="all">All movies</option></select>
+    <select id="sort" aria-label="Sort order" autocomplete="off"><optgroup label="Sort by"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="title">Title A to Z</option><option value="platform">Platform</option><option value="rating">Highest IMDb rating</option></optgroup></select>
+    <button id="clear" type="button" hidden>Clear filters</button>
+    <p id="count" role="status"></p>
+  </div></div>
+  <section id="lead" aria-label="Featured movie"></section>
+  <div class="wrap"><ul id="list"></ul><button id="more" type="button" hidden>Show more movies</button></div>
+</main>
+<footer><div class="wrap">
+  <a href="https://www.themoviedb.org/"><img alt="TMDB" src="https://www.themoviedb.org/assets/v4/logos/v2/blue_long_2-9665a76b1ae401a510ec1e0ca40ddcb3b0cfe45f1d51b77a308fea0845885648.svg"></a>
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB. The copyright notice above covers this page's design, not the movie pictures or details, which belong to their owners. Pictures and movie details come from TMDB, and streaming availability from <a href="https://www.justwatch.com/">JustWatch</a>. IMDb ratings come through the <a href="https://www.omdbapi.com/">OMDb API</a> (<a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>).</p>
+  <p>IMDb ratings here can be missing or a little behind IMDb; the TMDB score is shown when one is missing. Select a rating to see the current one on IMDb.</p>
+  <p>Without signing in, your watched marks, watch list, likes and dislikes are saved only in this browser on this device, and clearing your browser's data removes them. Suggestions are worked out on your device from the movies you like, by movie type and rating.<span id="privacy" hidden> Signing in is optional. It uses your Google account, and stores your name, email address, profile picture, watched marks, watch list, likes, dislikes and hidden languages with Google Firebase so they sync between devices. While you're signed in, Google's reCAPTCHA checks that requests come from this page (<a href="https://policies.google.com/privacy">Privacy Policy</a>, <a href="https://policies.google.com/terms">Terms</a>). Other visitors can't see these, but the page's owner can. Choose Delete account at the top to erase them.</span></p>
+  <p>The list shows movies made in Hindi, Tamil, Telugu, Malayalam, Kannada, Gujarati, Marathi or Bengali that joined a service or were released in the chosen time period. All movies, in the time period menu, shows everything in these languages. Choosing a language also shows movies dubbed into it, marked Dubbed, when the service's audio languages are known. Not affiliated with Netflix, Amazon, Hulu, Spotify or IMDb.</p>
+  <p>The Netflix, Amazon Prime and Hulu buttons open the movie's own page there when its address is known, and otherwise a search or a list of places to watch. You need a subscription to watch. Direct links and audio languages come from the <a href="https://www.movieofthenight.com/about/api">Streaming Availability API by Movie of the Night</a> and <a href="https://www.wikidata.org/">Wikidata</a>.</p>
+  <p>In US theatres lists movies playing now, opened in the last 45 days or opening within a week, and recent India releases that may be showing here. Dates come from TMDB, and what is playing now is checked with <a href="https://www.eknazar.com/">eknazar.com</a>. Theatres near me asks for your location only when you select it, and sends a rounded location, or your ZIP code, to OpenStreetMap services to find theatres. The page doesn't save it.</p>
+  <p>Music on Spotify opens the movie's album when there is a clear match, and otherwise a Spotify search. Some movies have no soundtrack there.</p>
+  <div id="contact"><strong>Contact Me</strong> <span id="address">rkcinema.support@gmail.com</span>
+    <div class="ways">
+      <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=rkcinema.support@gmail.com&amp;su=RK%20Cinema" target="_blank" rel="noopener">Write in Gmail</a>
+      <a href="mailto:rkcinema.support@gmail.com?subject=RK%20Cinema">Open email app</a>
+      <button type="button" id="copy">Copy address</button>
+      <span id="copied" role="status"></span>
+    </div>
+  </div>
+  <p id="whatsnew"><a href="https://github.com/new-indian-movies/new-indian-movies.github.io#readme">New features added</a></p>
+</div></footer>
+<script src="page.js"></script>
+<script type="module" src="account.js"></script>
+</body>
+</html>
